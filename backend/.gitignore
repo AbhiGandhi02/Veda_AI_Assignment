@@ -1,0 +1,8 @@
+# Backend-specific (root .gitignore already covers most things)
+dist/
+node_modules/
+uploads/
+*.log
+.env
+.env.local
+!.env.example
