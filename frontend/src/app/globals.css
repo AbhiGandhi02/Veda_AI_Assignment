@@ -51,6 +51,20 @@ body {
 *::-webkit-scrollbar-thumb:hover { background: #a3a3a3; }
 *::-webkit-scrollbar-track { background: transparent; }
 
+/* Date input: hide the browser's native calendar icon so only our custom icon shows */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+input[type="date"]::-webkit-inner-spin-button,
+input[type="date"]::-webkit-clear-button {
+  display: none;
+}
+
 /* Print: only the question paper, nothing else */
 @media print {
   body { background: white; }
