@@ -6,6 +6,7 @@ import path from 'path';
 import fs from 'fs';
 import { env } from './config/env';
 import { connectDB } from './config/db';
+import { corsOrigin } from './config/cors';
 import { initSocketIO } from './websocket/socket';
 import { startWorker } from './queues/questionWorker';
 import { questionQueue } from './queues/questionQueue';
@@ -28,7 +29,7 @@ async function main() {
   const httpServer = createServer(app);
 
   // Middleware
-  app.use(cors({ origin: env.FRONTEND_URL, credentials: true }));
+  app.use(cors({ origin: corsOrigin, credentials: true }));
   app.use(express.json({ limit: '10mb' }));
   app.use(express.urlencoded({ extended: true }));
 

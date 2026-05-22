@@ -1,13 +1,16 @@
 import { Server as HttpServer } from 'http';
 import { Server as SocketIOServer } from 'socket.io';
-import { env } from '../config/env';
+import { isOriginAllowed } from '../config/cors';
 
 let io: SocketIOServer;
 
 export function initSocketIO(httpServer: HttpServer): SocketIOServer {
   io = new SocketIOServer(httpServer, {
     cors: {
-      origin: env.FRONTEND_URL,
+      origin: (origin, cb) => {
+        if (isOriginAllowed(origin)) cb(null, true);
+        else cb(new Error(`CORS: origin "${origin}" not allowed`));
+      },
       methods: ['GET', 'POST'],
     },
     transports: ['websocket', 'polling'],
